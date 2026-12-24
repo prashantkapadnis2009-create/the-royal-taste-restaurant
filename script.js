@@ -22,7 +22,33 @@ $("#cartItems").addEventListener("click",e=>{let b=e.target.closest("[data-chang
 $("#filters").addEventListener("click",e=>{let b=e.target.closest("[data-category]");if(!b)return;category=b.dataset.category;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderMenu();});
 $("#cartOpen").onclick=openCart;$("#cartClose").onclick=closeCart;$("#cartOverlay").onclick=closeCart;
 $("#checkoutBtn").onclick=()=>{if(!Object.keys(cart).length){toast("Your cart is empty.");return;}let order={created:new Date().toISOString(),items:cart,total:Object.entries(cart).reduce((s,[id,q])=>s+menuItems.find(x=>x.id==id).price*q,0)};let orders=JSON.parse(localStorage.getItem("rt_orders")||"[]");orders.push(order);localStorage.setItem("rt_orders",JSON.stringify(orders));cart={};saveCart();closeCart();toast("Demo order saved on this device.");};
-$("#bookingForm").addEventListener("submit",e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target).entries());let bookings=JSON.parse(localStorage.getItem("rt_bookings")||"[]");bookings.push({...data,created:new Date().toISOString()});localStorage.setItem("rt_bookings",JSON.stringify(bookings));e.target.reset();toast("Demo booking saved on this device.");});
+$("#bookingForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const form = e.target;
+
+  const booking = {
+    customer_name: form.elements["name"].value,
+    phone: form.elements["phone"].value,
+    booking_date: form.elements["date"].value,
+    booking_time: form.elements["time"].value,
+    guests: parseInt(form.elements["guests"].value, 10),
+    message: form.elements["note"].value
+  };
+
+  const { data, error } = await supabaseClient
+    .from("bookings")
+    .insert([booking]);
+
+  if (error) {
+    console.error(error);
+    toast("Booking failed. Please try again.");
+    return;
+  }
+
+  form.reset();
+  toast("Booking submitted successfully!");
+});
 $("#langBtn").onclick=()=>{language=language==="en"?"gu":"en";$("#langBtn").textContent=language==="en"?"ગુજરાતી":"English";document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[language]);renderMenu();};
 $("#menuToggle").onclick=()=>$("#nav").classList.toggle("open");
 document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>$("#nav").classList.remove("open")));
