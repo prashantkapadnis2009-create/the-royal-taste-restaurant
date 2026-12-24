@@ -1,4 +1,10 @@
-const menuItems=[
+const SUPABASE_URL = "https://jljbmztnzilftxroelys.supabase.co";
+const SUPABASE_KEY = "sb_publishable_qlICU6v5cX8sDw5JZaRfDg_4Fs5a-Ll";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);const menuItems=[
  {id:1,name:"Paneer Tikka",gu:"પનીર ટિક્કા",category:"Starters",price:220,desc:"Smoky, marinated paneer with peppers.",img:"https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=700&q=80"},
  {id:2,name:"Veg Manchurian",gu:"વેજ મંચુરિયન",category:"Starters",price:180,desc:"Crispy vegetable bites in a tangy sauce.",img:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80"},
  {id:3,name:"Paneer Butter Masala",gu:"પનીર બટર મસાલા",category:"Mains",price:260,desc:"Paneer in a rich, creamy tomato gravy.",img:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80"},
