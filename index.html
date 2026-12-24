@@ -1,91 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The Royal Taste — every bite has a story. Explore our menu and book a table in Surat.">
-  <title>The Royal Taste | Premium Restaurant</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Royal Taste | Restaurant</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,serif;background:#100e0b;color:#fff}
+header{background:#17120c;padding:22px;text-align:center;border-bottom:2px solid #c9a45c}
+header h1{color:#d8b66a;font-size:34px}
+nav{padding:15px;text-align:center}
+nav a{color:#d8b66a;margin:12px;text-decoration:none}
+.hero{min-height:420px;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;background:linear-gradient(#0009,#000b),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400') center/cover}
+.hero h2{font-size:42px;color:#e8c77c;margin-bottom:15px}
+button{background:#c9a45c;color:#111;border:0;padding:13px 25px;cursor:pointer;font-weight:bold}
+section{padding:55px 20px;text-align:center}
+h2{color:#d8b66a;margin-bottom:25px}
+.menu{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.card{background:#211b13;padding:25px;width:230px;border:1px solid #8e713d}
+.card h3{color:#e1c27d;margin-bottom:10px}
+form{max-width:500px;margin:auto;background:#211b13;padding:25px;border:1px solid #9c7b40}
+input,textarea,select{width:100%;padding:13px;margin:9px 0;background:#100e0b;border:1px solid #9c7b40;color:white}
+footer{background:#17120c;padding:25px;text-align:center;color:#d8b66a}
+#status{margin-top:15px}
+</style>
 </head>
+
 <body>
-<header class="site-header">
-  <a class="brand" href="#home"><span class="brand-mark">RT</span><span>THE ROYAL <b>TASTE</b><small>EVERY BITE HAS A STORY</small></span></a>
-  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-  <nav id="nav">
-    <a href="#home" data-en="Home" data-gu="હોમ">Home</a><a href="#about" data-en="About" data-gu="અમારા વિશે">About</a>
-    <a href="#menu" data-en="Menu" data-gu="મેનુ">Menu</a><a href="#gallery" data-en="Gallery" data-gu="ગેલેરી">Gallery</a>
-    <a href="#booking" data-en="Book a Table" data-gu="ટેબલ બુક કરો">Book a Table</a><a href="#contact" data-en="Contact" data-gu="સંપર્ક">Contact</a>
-  </nav>
-  <div class="header-actions"><button class="lang-btn" id="langBtn">ગુજરાતી</button><button class="cart-btn" id="cartOpen">Cart <span id="cartCount">0</span></button></div>
+
+<header>
+<h1>THE ROYAL TASTE</h1>
+<p>Experience Royal Dining</p>
+<nav>
+<a href="#home">Home</a>
+<a href="#menu">Menu</a>
+<a href="#booking">Booking</a>
+</nav>
 </header>
 
-<main>
-<section class="hero" id="home">
-  <div class="hero-shade"></div><div class="hero-content">
-    <p class="eyebrow">WELCOME TO THE ROYAL TASTE</p>
-    <h1>Good food.<br><em>Grand moments.</em></h1>
-    <p class="hero-copy">A little flavour, a little tradition, and a lot of love — served fresh in the heart of Surat.</p>
-    <div class="hero-buttons"><a class="btn gold" href="#menu">Explore Menu</a><a class="btn outline" href="#booking">Reserve a Table</a></div>
-    <div class="hero-note">✦ Fresh ingredients · Crafted with care · Made for sharing</div>
-  </div>
-  <div class="hero-badge"><strong>100%</strong><span>VEGETARIAN<br>GOODNESS</span></div>
+<div class="hero" id="home">
+<div>
+<h2>Welcome To Royal Taste</h2>
+<p>Delicious Food. Royal Experience.</p><br>
+<a href="#booking"><button>BOOK YOUR TABLE</button></a>
+</div>
+</div>
+
+<section id="menu">
+<h2>Our Special Menu</h2>
+<div class="menu">
+<div class="card"><h3>Paneer Special</h3><p>Fresh Indian Flavours</p></div>
+<div class="card"><h3>Royal Thali</h3><p>Traditional Gujarati Taste</p></div>
+<div class="card"><h3>Special Dessert</h3><p>Sweet Royal Experience</p></div>
+</div>
 </section>
 
-<section class="intro section" id="about">
-  <div class="intro-image"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85" alt="Elegant restaurant dining table"></div>
-  <div class="intro-text"><p class="eyebrow">OUR STORY</p><h2>A warm welcome.<br><em>A royal experience.</em></h2>
-    <p>At The Royal Taste, we believe every meal should feel special. Our chefs bring together much-loved Indian flavours and global favourites, using fresh ingredients and thoughtful preparation.</p>
-    <p>Whether it’s a family dinner, a friendly catch-up, or a little celebration, there’s always a seat waiting for you.</p>
-    <a class="text-link" href="#contact">Come visit us <span>↗</span></a>
-  </div>
+<section id="booking">
+<h2>Reserve Your Table</h2>
+
+<form id="bookingForm">
+
+<input type="text" id="customer_name" placeholder="Your Full Name" required>
+
+<input type="tel" id="phone" placeholder="Mobile Number" required>
+
+<input type="date" id="booking_date" required>
+
+<input type="time" id="booking_time" required>
+
+<input type="number" id="guests" placeholder="Number of Guests" min="1" required>
+
+<textarea id="message" placeholder="Special Request"></textarea>
+
+<button type="submit" id="submitBtn">CONFIRM BOOKING</button>
+
+<p id="status"></p>
+
+</form>
 </section>
 
-<section class="menu-section section" id="menu">
-  <div class="section-heading"><p class="eyebrow">MADE FRESH, SERVED WITH LOVE</p><h2>Our <em>Menu</em></h2><p>Explore a few guest favourites from our kitchen.</p></div>
-  <div class="filters" id="filters">
-    <button class="filter active" data-category="All">All</button><button class="filter" data-category="Starters">Starters</button>
-    <button class="filter" data-category="Mains">Main Course</button><button class="filter" data-category="Pizza">Pizza</button><button class="filter" data-category="Desserts">Desserts</button><button class="filter" data-category="Drinks">Drinks</button>
-  </div>
-  <div class="menu-grid" id="menuGrid"></div>
-</section>
+<footer>
+<p>THE ROYAL TASTE</p>
+<p>Thank You For Visiting Us!</p>
+</footer>
 
-<section class="feature section" id="gallery">
-  <div class="feature-copy"><p class="eyebrow">A FEAST FOR THE SENSES</p><h2>Made to be<br><em>remembered.</em></h2><p>Beautiful plates, comforting flavours, and moments worth sharing.</p><a href="#booking" class="btn gold">Plan your visit</a></div>
-  <div class="gallery-grid">
-    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Freshly prepared food">
-    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=85" alt="Fresh pizza">
-    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=85" alt="Dessert">
-  </div>
-</section>
+<script>
+const SUPABASE_URL = "https://jljbmztnzilftxroelys.supabase.co";
+const SUPABASE_KEY = "sb_publishable_qlICU6v5cX8sDw5JZaRfDg_4Fs5a-Ll";
 
-<section class="booking section" id="booking">
-  <div class="section-heading"><p class="eyebrow">YOUR TABLE IS WAITING</p><h2>Make a <em>Reservation</em></h2><p>Send us your preferred date and time. We’ll confirm your booking.</p></div>
-  <form id="bookingForm" class="booking-form">
-    <label>Full name<input name="name" required placeholder="Your name"></label>
-    <label>Phone number<input name="phone" required inputmode="tel" pattern="[0-9 +()-]{8,16}" placeholder="+91 98765 43210"></label>
-    <label>Date<input name="date" type="date" required></label>
-    <label>Time<select name="time" required><option value="">Choose a time</option><option>11:00 AM</option><option>12:30 PM</option><option>2:00 PM</option><option>6:00 PM</option><option>7:30 PM</option><option>9:00 PM</option></select></label>
-    <label>Guests<select name="guests" required><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></label>
-    <label class="full">Special request<textarea name="note" rows="3" placeholder="Anything we should know? (optional)"></textarea></label>
-    <button class="btn gold full" type="submit">Request a Table</button>
-    <p class="form-note full">Demo website: this form saves the request in this browser only. It does not contact the restaurant.</p>
-  </form>
-</section>
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
 
-<section class="contact section" id="contact">
-  <div><p class="eyebrow">COME SAY HELLO</p><h2>Find your<br><em>happy place.</em></h2><p>Vesu, Surat, Gujarat, India</p><p>Open daily · 11:00 AM – 11:00 PM</p><p>+91 98765 43210<br>hello@theroyaltaste.demo</p></div>
-  <div class="map-card"><span>THE ROYAL TASTE</span><strong>VESU · SURAT</strong><p>Fictional demo address<br>Vesu Main Road, Surat, Gujarat</p><a class="text-link" href="https://maps.google.com/?q=Vesu+Surat" target="_blank" rel="noopener">Explore area ↗</a></div>
-</section>
-</main>
+document.getElementById("bookingForm").addEventListener("submit", async function(e){
 
-<footer><a class="brand footer-brand" href="#home"><span class="brand-mark">RT</span><span>THE ROYAL <b>TASTE</b><small>EVERY BITE HAS A STORY</small></span></a><p>© <span id="year"></span> The Royal Taste. Fictional demo restaurant.</p><a href="admin.html">Owner demo</a></footer>
+e.preventDefault();
 
-<div class="overlay" id="cartOverlay"></div>
-<aside class="cart-panel" id="cartPanel"><div class="cart-head"><h3>Your Cart</h3><button id="cartClose" aria-label="Close cart">✕</button></div><div id="cartItems" class="cart-items"></div><div class="cart-bottom"><div class="total-row"><span>Total</span><strong id="cartTotal">₹0</strong></div><button class="btn gold" id="checkoutBtn">Place Demo Order</button><p class="form-note">Demo only — no real payment is collected.</p></div></aside>
-<div class="toast" id="toast" role="status"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="script.js"></script>
+const status = document.getElementById("status");
+const btn = document.getElementById("submitBtn");
+
+btn.disabled = true;
+status.innerText = "Sending booking...";
+
+const booking = {
+customer_name: document.getElementById("customer_name").value.trim(),
+phone: document.getElementById("phone").value.trim(),
+booking_date: document.getElementById("booking_date").value,
+booking_time: document.getElementById("booking_time").value,
+guests: Number(document.getElementById("guests").value),
+message: document.getElementById("message").value.trim()
+};
+
+const {error} = await db.from("bookings").insert([booking]);
+
+if(error){
+status.innerText = "Booking failed: " + error.message;
+console.error(error);
+}else{
+status.innerText = "Booking Successful! Thank You.";
+document.getElementById("bookingForm").reset();
+}
+
+btn.disabled = false;
+
+});
+</script>
+
 </body>
 </html>
